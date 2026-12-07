@@ -1,0 +1,6 @@
+Launch Fieldwork Viewer and choose Open file to view an ordinary local
+image. For a protected test, use a .fieldpack with an offline licence from
+the trusted issuer and the public key of this installation. Double-click
+it once Fieldwork Viewer is the operating system's default handler.
+An expired package or a package bound to a different key must fail.
+No download portal or separate service is required for opening.

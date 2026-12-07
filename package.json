@@ -1,0 +1,47 @@
+{
+  "name": "fieldwork-viewer",
+  "version": "1.0.0",
+  "description": "Protected sample viewer",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "keywords": [],
+  "author": "Fieldwork",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "productName": "Fieldwork Viewer",
+  "build": {
+    "appId": "local.fieldwork.viewer",
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "viewer.*",
+      "trusted-issuer.pem"
+    ],
+    "fileAssociations": [
+      {
+        "ext": "fieldpack",
+        "name": "Fieldwork package",
+        "role": "Viewer"
+      }
+    ],
+    "mac": {
+      "target": "zip",
+      "identity": null
+    },
+    "linux": {
+      "target": "zip",
+      "category": "Office"
+    },
+    "win": {
+      "target": "zip",
+      "signAndEditExecutable": false
+    }
+  }
+}
