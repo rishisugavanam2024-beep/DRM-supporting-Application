@@ -28,3 +28,5 @@ async function show(load){
 $('#open').onclick=()=>show(()=>api.open(false));$('#close').onclick=()=>{clear();status('Closed.')};document.oncontextmenu=e=>e.preventDefault();
 api.whenOpened(()=>show(()=>api.open(true)));
 api.init().then(state=>{if(state.pending)show(()=>api.open(true))});
+
+$('#export-key').onclick=async()=>{try{if(await api.exportPublicKey())status('Public key saved. Send it to the file issuer.')}catch(e){status(message(e))}};

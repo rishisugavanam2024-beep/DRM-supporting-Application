@@ -17,7 +17,8 @@ async function unlock(p){
  const m=JSON.parse(Buffer.from(p.lic,'base64'));
  if(!Number.isSafeInteger(m.expires)||Date.now()>=m.expires)throw Error('Licence expired');
  const trust=path.join(__dirname,'trusted-issuer.pem');
- if(!m.wrapped||!fs.existsSync(trust)||!c.verify(null,Buffer.from(p.lic),fs.readFileSync(trust),Buffer.from(p.sig,'base64')))throw Error('Licence signature rejected');
+ if(!m.wrapped)throw Error('This package was issued for a browser or another online client. Request an offline Fieldwork Viewer copy.');
+ if(!fs.existsSync(trust)||!c.verify(null,Buffer.from(p.lic),fs.readFileSync(trust),Buffer.from(p.sig,'base64')))throw Error('Licence signature rejected');
  const wrapped=m.wrapped;
  const {key,spki}=recipient();
  if(spki!==m.spki)throw Error('This package belongs to another key');
@@ -52,6 +53,12 @@ app.whenReady().then(async()=>{
  win.webContents.session.setPermissionRequestHandler((_,__,cb)=>cb(false));
  win.webContents.on('before-input-event',(e,i)=>{if((i.control||i.meta)&&['p','s','c','x'].includes(i.key.toLowerCase()))e.preventDefault()});
  ipcMain.handle('init',()=>{ready=true;return {pending:!!pending}});
+ ipcMain.handle('export-public-key',async()=>{
+   const pick=await dialog.showSaveDialog(win,{defaultPath:'fieldwork-public-key.txt'});
+   if(pick.canceled)return false;
+   fs.writeFileSync(pick.filePath,recipient().spki+'\n');
+   return true;
+ });
  ipcMain.handle('open',async(_,external)=>{let f;if(external){f=pending;pending=null}else{const pick=await dialog.showOpenDialog(win,{filters:[{name:'Supported files',extensions:['fieldpack',...localFormats]},{name:'All files',extensions:['*']}],properties:['openFile']});f=pick.filePaths[0]}if(f)return fromFile(f)});
  win.loadFile(path.join(__dirname,'viewer.html'));
 });
